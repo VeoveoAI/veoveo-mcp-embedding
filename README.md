@@ -4,7 +4,7 @@ Standalone bounded embedding generation through Veoveo Hub and an authenticated 
 
 The multimodal replacement accepts ordered batches of ordered text/image/audio/video parts, with one normalized vector per item. A media part carries the caller's signed GET URL and headers, its media type and size, such as `artifact__create_download` answers; the holder of the media decided access when it signed. The private runtime fetches, verifies and decodes the media. The `client` feature implements the SDK's knowledge `Embedder`, so a knowledge source embeds through this server. Optional dimensions, prompt and closed native preprocessing controls are documented in [DESIGN](crates/veoveo-mcp-embedding/DESIGN.md).
 
-Previous text-only deployment qualification does not qualify this replacement. Component tests, real runtime inference and deployed Hub acceptance are separate gates; the [qualification checklist](https://github.com/VeoveoAI/veoveo-docs/blob/main/QUALIFICATION_CHECKLIST.md) records their current status, and the [execution record](https://github.com/VeoveoAI/veoveo-docs/blob/main/records/OPENSHELL_HARDCUT_PLAN.md#multimodal-embedding-replacement--2026-10-19) their evidence and limitations. Synthetic test vectors never prove inference or media validity.
+Previous text-only deployment qualification does not qualify this replacement. Component tests, real runtime inference and deployed Hub acceptance are separate gates; the [qualification checklist](https://github.com/VeoveoAI/veoveo-docs/blob/main/QUALIFICATION_CHECKLIST.md) records their current status. Synthetic test vectors never prove inference or media validity.
 
 ## Check
 
