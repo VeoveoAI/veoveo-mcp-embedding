@@ -18,6 +18,8 @@ per item: text, or an image, audio or video carrying the SDK's `SignedMedia` bes
 `type`: the signed `url`, the `headers` its signature binds, `mediaType` and `size` in
 bytes. A media part's type is of its kind (an image `image/*`, a video `video/*`, audio
 `audio/*` or a video's soundtrack, `video/*`), which the SDK admits on decoding.
+The manifest and lock pin the same audited Core and SDK generation as its hosted
+consumers and use serde_json 1.0.157 for the request and response types.
 
 ```json
 {
