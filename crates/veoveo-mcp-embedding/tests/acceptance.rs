@@ -75,7 +75,7 @@ impl Installation {
             std::env::var("VEOVEO_EMBEDDING_ACCEPTANCE").as_deref() == Ok("1"),
             "explicit VEOVEO_EMBEDDING_ACCEPTANCE=1 is required for real inference"
         );
-        let _ = rustls::crypto::ring::default_provider().install_default();
+        let _ = veoveo_hub_sdk::tls::install();
         let origin =
             url::Url::parse(&required("HUB")?).map_err(|_| anyhow!("invalid Hub origin"))?;
         ensure!(
@@ -1512,7 +1512,7 @@ fn parity_enforces_the_prescoring_component_threshold_even_when_cosine_passes() 
 #[tokio::test]
 async fn fixture_fingerprints_are_checked_by_the_test_caller_with_bounded_signed_gets() -> Result<()>
 {
-    let _ = rustls::crypto::ring::default_provider().install_default();
+    let _ = veoveo_hub_sdk::tls::install();
     use std::sync::{
         Arc,
         atomic::{AtomicUsize, Ordering},

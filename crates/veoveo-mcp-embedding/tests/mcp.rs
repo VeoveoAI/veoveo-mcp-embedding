@@ -10,7 +10,7 @@ use veoveo_mcp_embedding::{
 };
 #[tokio::test]
 async fn native_discovery_does_not_grant_embedding_compute_from_read_permission() {
-    let _ = rustls::crypto::ring::default_provider().install_default();
+    let _ = veoveo_hub_sdk::tls::install();
     let db = veoveo_fixtures::store::TestDb::new().await;
     let store = db.server_store(&veoveo_mcp_embedding::server()).await;
     let runtime = RuntimeClient::new(

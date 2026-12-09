@@ -132,6 +132,10 @@ before the runtime's 5-second keepalive. Capability identity is validated at sta
 public capability resource is that snapshot, not a fresh-health claim. /readyz rechecks
 within 3 seconds. No request downloads a model. Installation owns policies/cache/prefetch.
 
+The process installs the SDK's
+[TLS profile](https://github.com/VeoveoAI/veoveo-hub-sdk/blob/main/crates/veoveo-hub-sdk/DESIGN.md#tls-profile)
+first, so its HTTPS clients follow it; PostgreSQL connections use sqlx 0.9.1 on AWS-LC.
+
 ## Output validation and provenance
 
 Every result must match fresh UUIDv7 request ID, ordered indices, item/media cardinality,

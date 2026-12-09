@@ -135,7 +135,7 @@ impl DomainServer for Probe {
 #[tokio::test]
 async fn a_knowledge_source_embeds_documents_and_queries_through_its_callers_client() {
     tokio::time::timeout(std::time::Duration::from_secs(60), async {
-        let _ = rustls::crypto::ring::default_provider().install_default();
+        let _ = veoveo_hub_sdk::tls::install();
         let db = veoveo_fixtures::store::TestDb::new().await;
         let store = db.server_store(&veoveo_mcp_embedding::server()).await;
         let (origin, runtime_seen, runtime_task) = support::runtime().await;
@@ -212,7 +212,7 @@ async fn a_knowledge_source_embeds_documents_and_queries_through_its_callers_cli
 
 #[tokio::test]
 async fn items_beyond_one_request_are_refused_before_any_call() {
-    let _ = rustls::crypto::ring::default_provider().install_default();
+    let _ = veoveo_hub_sdk::tls::install();
     // The endpoint is never reached: the client refuses before it sends anything.
     let client = HubClient::new(
         url::Url::parse("http://127.0.0.1:9/mcp/local").unwrap(),

@@ -123,7 +123,7 @@ impl ProbeConfig {
         let call_key = ServerKeyPair::from_pkcs8_der(key.pkcs8_der())
             .map_err(|_| anyhow!("native probe key copy failed"))?;
         let metadata = ClientMetadata::new(
-            *key.public_key(),
+            key.public_key().clone(),
             declaration,
             Forwarder::routes().authorization(),
         )

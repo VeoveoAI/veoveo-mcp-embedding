@@ -49,7 +49,7 @@ async fn mesh(origin: url::Url, store: veoveo_store::PlatformStore) -> RunningMe
 #[tokio::test]
 async fn signed_media_reaches_the_runtime_direct_and_composed_with_coverage_by_position() {
     tokio::time::timeout(std::time::Duration::from_secs(60), async {
-        let _ = rustls::crypto::ring::default_provider().install_default();
+        let _ = veoveo_hub_sdk::tls::install();
         let db = veoveo_fixtures::store::TestDb::new().await;
         let store = db.server_store(&veoveo_mcp_embedding::server()).await;
         let (origin, runtime_seen, runtime_task) = support::runtime().await;
@@ -132,7 +132,7 @@ async fn signed_media_reaches_the_runtime_direct_and_composed_with_coverage_by_p
 #[tokio::test]
 async fn stated_size_and_media_type_are_refused_before_the_runtime_or_any_usage() {
     tokio::time::timeout(std::time::Duration::from_secs(60), async {
-        let _ = rustls::crypto::ring::default_provider().install_default();
+        let _ = veoveo_hub_sdk::tls::install();
         let db = veoveo_fixtures::store::TestDb::new().await;
         let store = db.server_store(&veoveo_mcp_embedding::server()).await;
         let (origin, runtime_seen, runtime_task) = support::runtime().await;

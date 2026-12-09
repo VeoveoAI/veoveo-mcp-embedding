@@ -350,7 +350,7 @@ mod tests {
 
     #[tokio::test]
     async fn diagnostics_classify_transport_body_and_status_without_private_data() {
-        let _ = rustls::crypto::ring::default_provider().install_default();
+        let _ = veoveo_hub_sdk::tls::install();
         // All payloads/credentials below are synthetic; no model or native provider. The
         // request's signed media must not reach a diagnostic.
         let request = synthetic_media_request("synthetic-private-input");
@@ -445,7 +445,7 @@ mod tests {
 
     #[tokio::test]
     async fn expired_mediated_connection_is_retired_before_one_delayed_post() {
-        let _ = rustls::crypto::ring::default_provider().install_default();
+        let _ = veoveo_hub_sdk::tls::install();
         // Synthetic intermediary and unit vector only; no provider or inference.
         // It leaves the downstream socket open after its upstream expires at5s.
         // A POST on that old connection fails without a response, like stale EOF.
@@ -565,7 +565,7 @@ mod tests {
 
     #[tokio::test]
     async fn private_http_boundary_never_follows_redirects_and_requires_explicit_execution_state() {
-        let _ = rustls::crypto::ring::default_provider().install_default();
+        let _ = veoveo_hub_sdk::tls::install();
         let cases = [
             (
                 "307 Temporary Redirect",
@@ -621,7 +621,7 @@ mod tests {
     }
     #[tokio::test]
     async fn rejection_reason_requires_closed_code_exact_status_execution_and_request_identity() {
-        let _ = rustls::crypto::ring::default_provider().install_default();
+        let _ = veoveo_hub_sdk::tls::install();
         for (code, status, execution, wrong_id, accepted) in [
             (
                 "item_token_limit",
